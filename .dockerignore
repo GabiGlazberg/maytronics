@@ -1,0 +1,9 @@
+# Deny the entire working tree, then admit only the application runtime inputs.
+# This excludes Git data, secrets, local runtime data, Terraform state/cache,
+# virtual environments, test caches, editor files, and unrelated source files.
+**
+!requirements.txt
+!app/
+!app/**/*.py
+!scripts/
+!scripts/container-entrypoint.sh

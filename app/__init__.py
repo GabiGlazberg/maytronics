@@ -1,0 +1,1 @@
+"""Funny jokes API package."""
