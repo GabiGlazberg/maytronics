@@ -94,7 +94,14 @@ class NovaScorer:
             raise _RetryableScoringFault("bedrock_invalid_response") from error
 
         try:
-            score = NovaScore.model_validate_json(response_text)
+            # Nova sometimes wraps its output in ```json ... ``` fences — strip them.
+            clean_text = response_text.strip()
+            if clean_text.startswith("```"):
+                clean_text = clean_text.split("```", 2)[1]
+                if clean_text.startswith("json"):
+                    clean_text = clean_text[4:]
+                clean_text = clean_text.strip()
+            score = NovaScore.model_validate_json(clean_text)
         except (ValidationError, TypeError, json.JSONDecodeError) as error:
             raise _RetryableScoringFault("bedrock_model_output_invalid") from error
 
