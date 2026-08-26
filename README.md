@@ -4,9 +4,9 @@ FastAPI service that fetches a joke, scores it with Amazon Nova Lite through Bed
 
 ## Start the complete demo
 
-Requirements: Docker, Terraform, and AWS credentials for account `437458439508`. The service uses region `eu-north-1`, model `amazon.nova-lite-v1:0`, and DynamoDB table `funny-jokes`.
+Requirements: Docker, Terraform, and AWS credentials for account `43745****`. The service uses region `eu-north-1`, model `amazon.nova-lite-v1:0`, and DynamoDB table `funny-jokes`.
 
-Export the credentials supplied for the exercise. Do not commit real values:
+Export the credentials supplied for the exercise:
 
 ```bash
 export AWS_ACCESS_KEY_ID="YOUR_ACCESS_KEY"
